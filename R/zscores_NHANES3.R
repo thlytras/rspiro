@@ -52,7 +52,8 @@ zscore_NHANES3 <- function(age, height, gender=1, ethnicity=1,
   rspiro_check_input(spiro_val, dat)
   
   param <- names(spiro_val)
-  dat$under20 <- dat$age<20
+  # Change point is 20 years for males, 18 years for females (Hankinson et al, tables 4 and 5)
+  dat$under20 <- dat$age < ifelse(dat$gender==2, 18, 20)
   dat$age2 <- dat$age^2
   dat$Intercept <- 1
   dat$height2 <- (dat$height * 100)^2
